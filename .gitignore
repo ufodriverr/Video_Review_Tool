@@ -19,6 +19,7 @@ _internal/
 *_review/
 
 # This PC only
+PromoMaterial/
 .claude/
 .vscode/
 .idea/

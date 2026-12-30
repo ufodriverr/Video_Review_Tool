@@ -1,4 +1,5 @@
-av==18.1.1
+# Not newer: the FFmpeg in PyAV 18.1.1 to 19.1.0 has a part whose source is gone, and the release has to name it.
+av==17.1.0
 numpy==2.4.6
 pyinstaller==6.22.3
 PySide6_Essentials==6.12.1

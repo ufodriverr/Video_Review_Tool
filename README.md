@@ -11,6 +11,13 @@ can read exactly which frame you mean. The video file itself is never changed.
 
 ## Get it
 
+**[Download the newest version](https://github.com/ufodriverr/Video_Review_Tool/releases/latest)** for 64-bit Windows,
+unpack the whole zip and start `VideoReview.exe`. Then drop a video on the window, or press *Open video...*. You can also
+drop a video on the .exe itself. The .exe needs the `_internal` folder next to it; to have it on the desktop, make a
+shortcut. It is not signed, so Windows may warn the first time: *More info*, then *Run anyway*.
+
+### Or run it from the source code
+
 You need Windows and [Python](https://www.python.org/downloads/) 3.11 or newer. In PowerShell, in the folder of this repo:
 
 ```powershell
@@ -19,10 +26,7 @@ python -m venv .venv
 .venv\Scripts\python app.py
 ```
 
-To make a `VideoReview.exe` that starts with a double click, run `.venv\Scripts\python build.py` once. The .exe needs the
-`_internal` folder next to it; to have it on the desktop, make a shortcut.
-
-Then drop a video on the window, or press *Open video...*. You can also drop a video on the .exe itself.
+To make your own `VideoReview.exe`, run `.venv\Scripts\python build.py`.
 
 ## Use
 
@@ -119,6 +123,10 @@ used twice.
 `video.py` exact frames, `player.py` playing with sound, `timeline.py`, `canvas.py` painting, `review.py` notes and
 files, `app.py` the window. After a change, close the app and run `build.py` (see its first lines).
 
+New release: `git tag v1.1`, then `git push origin v1.1`. GitHub builds the app, tests that it starts, and puts the zip on
+the Releases page.
+
 ## Licence
 
-[MIT](LICENSE). The libraries it installs (Qt for Python, PyAV with FFmpeg, NumPy, sounddevice) have their own licences.
+The source code is under the [MIT licence](LICENSE). The zip on the Releases page also contains FFmpeg with x264 and x265 and
+is therefore under GPL-3.0 as a whole; all parts and their sources are in [THIRD_PARTY.md](THIRD_PARTY.md).
