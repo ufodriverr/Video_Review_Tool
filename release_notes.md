@@ -1,3 +1,5 @@
+**New in v1.1:** the button is now called *Copy path for AI*, because the notes work with any AI assistant that can read files. The app's name is now Video Review Tool. Your notes and shortcuts keep working.
+
 Watch a film, write notes at exact frames, paint over frames, attach images. The notes are saved next to the video, ready to hand to an AI assistant like Claude.
 
 **How to start**

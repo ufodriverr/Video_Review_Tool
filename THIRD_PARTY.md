@@ -1,6 +1,6 @@
 # Parts made by others
 
-The source code of Video Review is under the [MIT licence](LICENSE).
+The source code of Video Review Tool is under the [MIT licence](LICENSE).
 
 The zip on the Releases page also contains the libraries below. Two of them, x264 and x265, are under the GPL. **The zip as
 a whole is therefore under the [GNU GPL, version 3](licenses/GPL-3.0.txt)**: you may use it for anything, and pass it on
@@ -11,7 +11,7 @@ together with these notes. The licence texts are in `licenses/`; those of Python
 
 | Part | Version | Licence | Source |
 |---|---|---|---|
-| Video Review | the tag of the release | MIT | https://github.com/ufodriverr/Video_Review_Tool |
+| Video Review Tool | the tag of the release | MIT | https://github.com/ufodriverr/Video_Review_Tool |
 | Python | 3.11 | PSF | https://www.python.org/downloads/source/ |
 | Qt (Core, Gui, Widgets, Svg, Network) | 6.12.1 | LGPL-3.0 | https://download.qt.io/official_releases/qt/6.12/6.12.1/ |
 | PySide6 and Shiboken | 6.12.1 | LGPL-3.0 | https://download.qt.io/official_releases/QtForPython/pyside6/ |

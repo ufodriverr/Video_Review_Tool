@@ -1,4 +1,4 @@
-# Video Review
+# Video Review Tool
 
 A small Windows app for giving feedback on a film: write notes at exact frames, paint over frames, attach images.
 The notes are saved next to the video as plain files, made so that an AI assistant like Claude (or a person, or a script)
@@ -62,9 +62,9 @@ To make your own `VideoReview.exe`, run `.venv\Scripts\python build.py`.
   file. Opening the same video again brings it all back.
 - *Save as...* goes on in another notes file, with copies of the pictures; the file until then stays as it is. Opening
   the video brings back `<video>_notes.json`; for another notes file, open that file.
-- *Copy path for Claude* copies the path of `notes.md`; paste it into the chat.
+- *Copy path for AI* copies the path of `notes.md`; paste it into the chat with your AI.
 
-## The notes files (for Claude)
+## The notes files (for your AI)
 
 Next to the video: `<video name>_notes.json` and the folder `<video name>_notes_files/`. (`film.mov` next to a `film.mp4`
 with notes gets `film.mov_notes.json`.) *Save as* `x.json` makes `x.json` and `x_files/`.

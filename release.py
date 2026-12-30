@@ -26,7 +26,8 @@ def package_licences():
     """[(name in the zip, file)] of Python itself and the packages, as installed here."""
     found = [("Python.txt", Path(sys.base_prefix) / "LICENSE.txt")]
     for package in PYTHON_PACKAGES:
-        texts = [file for file in importlib.metadata.files(package) if "licenses" in file.parts]
+        texts = [file for file in importlib.metadata.files(package) if "licenses" in file.parts
+                 and "__pycache__" not in file.parts]  # made by pip, with this PC's paths in them
         if not texts:
             raise SystemExit(f"No licence text found for {package}")
         for file in texts:

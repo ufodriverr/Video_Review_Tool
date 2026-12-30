@@ -1,4 +1,4 @@
-"""Video Review: watch a film, write notes at exact frames, paint over frames, attach images.
+"""Video Review Tool: watch a film, write notes at exact frames, paint over frames, attach images.
 
 Start:  VideoReview.exe [video or notes file]      (or: python app.py [video or notes file])
 """
@@ -23,6 +23,7 @@ from review import (PROBLEM, WORKED, Review, ReviewError, drawing_files, is_blan
 from timeline import TAG_COLORS, Timeline, View
 from video import VideoError
 
+APP_NAME = "Video Review Tool"
 BIG_STEP = 10
 SAVE_AFTER_MS = 400
 SAVE_AGAIN_MS = 2000
@@ -249,7 +250,8 @@ class Window(QMainWindow):
         column.addLayout(row)
 
         self.status = QLabel(wordWrap=True, objectName="status")
-        self.copy_button = button("Copy path for Claude", self.copy_path, "Copies the path of notes.md")
+        self.copy_button = button("Copy path for AI", self.copy_path,
+                                  "Copies the path of notes.md, to paste into the chat with your AI")
 
         notes = QWidget(minimumWidth=410)  # wide enough for the editor, so that the picture does not jump
         column = QVBoxLayout(notes, spacing=8)
@@ -300,7 +302,7 @@ class Window(QMainWindow):
             else:
                 self.open_video(video_of(path).resolve(), path)
         except (ReviewError, OSError) as error:
-            QMessageBox.warning(self, "Video Review", f"{path.name}\n\n{error}")
+            QMessageBox.warning(self, APP_NAME, f"{path.name}\n\n{error}")
 
     def open_video(self, path, notes_file):
         """The film that is open stays open when another one cannot be opened."""
@@ -314,7 +316,7 @@ class Window(QMainWindow):
                 return
         lock = lock_for(path)
         if not lock:
-            QMessageBox.information(self, "Video Review", f"{path.name} is already open in another window.")
+            QMessageBox.information(self, APP_NAME, f"{path.name} is already open in another window.")
             return
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
         player, problem, notes_lock = None, None, None
@@ -334,7 +336,7 @@ class Window(QMainWindow):
         finally:
             QApplication.restoreOverrideCursor()
         if problem:
-            QMessageBox.warning(self, "Video Review", f"{path.name}\n\n{problem}")
+            QMessageBox.warning(self, APP_NAME, f"{path.name}\n\n{problem}")
         if problem or not self.close_film():
             if player:
                 player.close()
@@ -354,7 +356,7 @@ class Window(QMainWindow):
         elif review.taken_over_from:
             self.say(f"The notes were copied from {review.taken_over_from.name}. That old folder is not used any more.")
         for warning in review.warnings:
-            QMessageBox.warning(self, "Video Review", warning)
+            QMessageBox.warning(self, APP_NAME, warning)
         if review.notes and review.video_changed:
             self._ask_about_changed_video()
 
@@ -377,7 +379,7 @@ class Window(QMainWindow):
         return errors[0] if errors else None
 
     def _ask_about_changed_video(self):
-        box = QMessageBox(QMessageBox.Icon.Question, "Video Review",
+        box = QMessageBox(QMessageBox.Icon.Question, APP_NAME,
                           "This video file is not the same as when you wrote the notes "
                           f"(it had {self.review.reviewed_video['frame_count']} frames, now "
                           f"{self.review.info['frame_count']}). Old notes may point at the wrong frames.", parent=self)
@@ -401,7 +403,7 @@ class Window(QMainWindow):
         self._save_everything()
         if self._save_error:
             answer = QMessageBox.warning(
-                self, "Video Review", f"The notes could not be saved:\n{self._save_error}\n\nClose anyway?",
+                self, APP_NAME, f"The notes could not be saved:\n{self._save_error}\n\nClose anyway?",
                 QMessageBox.StandardButton.Close | QMessageBox.StandardButton.Cancel)
             if answer != QMessageBox.StandardButton.Close:
                 return False
@@ -431,7 +433,7 @@ class Window(QMainWindow):
     def _show_film(self):
         """Fit the whole window to the open film, or to none."""
         film = self.player is not None
-        self.setWindowTitle(f"{self.review.video.name} - Video Review" if film else "Video Review")
+        self.setWindowTitle(f"{self.review.video.name} - {APP_NAME}" if film else APP_NAME)
         self.canvas.set_film(self.player.reader.pixel_aspect if film else 1.0)
         self.timeline.set_film(self.player.times if film else [])
         self.position.setText("")
@@ -1067,7 +1069,8 @@ def show_crash(kind, error, trace):
     """An unexpected error must be seen, not swallowed (there is no console). The notes stay saved."""
     text = "".join(traceback.format_exception(kind, error, trace))
     sys.excepthook = sys.__excepthook__  # one message is enough
-    QMessageBox.critical(None, "Video Review", f"Something went wrong. Please show this to Claude:\n\n{text}")
+    QMessageBox.critical(None, APP_NAME,
+                         f"Something went wrong. Please show this to your AI or report it on GitHub:\n\n{text}")
     sys.excepthook = show_crash
 
 
