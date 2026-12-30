@@ -5,7 +5,7 @@ Watch a film, write notes at exact frames, paint over frames, attach images. The
 2. Start `VideoReview.exe`. Keep the `_internal` folder next to it.
 3. Drop a video on the window.
 
-For 64-bit Windows 10 or 11. Nothing to install, no Python needed. The .exe is not signed, so Windows may show "Windows protected your PC" the first time: *More info*, then *Run anyway*. It is built from this source code by [this workflow](https://github.com/ufodriverr/Video_Review_Tool/blob/main/.github/workflows/release.yml).
+For 64-bit Windows 10 or 11. Nothing to install, no Python needed. The .exe is not signed, so Windows may show "Windows protected your PC" the first time: *More info*, then *Run anyway*.
 
 All keys and mouse actions are in the [README](https://github.com/ufodriverr/Video_Review_Tool#use).
 

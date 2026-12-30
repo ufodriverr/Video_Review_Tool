@@ -1,6 +1,6 @@
 """Unpacks the release zip like a user would, starts the .exe hidden with a small film and checks that it opens it.
 
-    python .github/smoke_test.py build/VideoReview-v1.0-windows.zip
+    .venv\\Scripts\\python smoke_test.py build/VideoReview-v1.0-windows.zip
 """
 import os
 import subprocess

@@ -123,8 +123,8 @@ used twice.
 `video.py` exact frames, `player.py` playing with sound, `timeline.py`, `canvas.py` painting, `review.py` notes and
 files, `app.py` the window. After a change, close the app and run `build.py` (see its first lines).
 
-New release: `git tag v1.1`, then `git push origin v1.1`. GitHub builds the app, tests that it starts, and puts the zip on
-the Releases page.
+New release: `build.py`, then `release.py v1.1` makes the zip, `smoke_test.py` tests that it starts. Upload it on the
+Releases page with the text of `release_notes.md`.
 
 ## Licence
 

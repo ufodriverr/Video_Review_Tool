@@ -3,7 +3,7 @@
     .venv\\Scripts\\python build.py
     .venv\\Scripts\\python release.py v1.0      -> build/VideoReview-v1.0-windows.zip
 
-GitHub does this by itself when a tag like v1.0 is pushed, see .github/workflows/release.yml.
+Then test it with smoke_test.py and upload it on the Releases page.
 """
 import importlib.metadata
 import sys
