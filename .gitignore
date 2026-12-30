@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+
+# Made by build.py
+build/
+_internal/
+*.exe
+*.spec
+
+# Films and their notes: they are yours, not part of the app
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*_notes.json
+*_notes_files/
+*_review/
+
+# This PC only
+.claude/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
